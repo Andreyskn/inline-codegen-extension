@@ -1,0 +1,7 @@
+{
+	"Codegen Region": {
+		"prefix": "codegen",
+		"body": ["$LINE_COMMENT#region codegen", "$LINE_COMMENT#endregion"],
+		"description": "Insert a codegen region"
+	}
+}

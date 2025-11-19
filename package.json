@@ -1,0 +1,72 @@
+{
+	"name": "inline-codegen",
+	"displayName": "inline-codegen",
+	"description": "",
+	"version": "0.0.1",
+	"engines": {
+		"vscode": "^1.97.0"
+	},
+	"activationEvents": [
+		"onLanguage"
+	],
+	"main": "./dist/extension.js",
+	"scripts": {
+		"vscode:prepublish": "npm run package",
+		"compile": "npm run check-types && npm run lint && node esbuild.js",
+		"watch": "npm-run-all -p watch:*",
+		"watch:esbuild": "node esbuild.js --watch",
+		"watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+		"package": "npm run check-types && npm run lint && node esbuild.js --production",
+		"compile-tests": "tsc -p . --outDir out",
+		"watch-tests": "tsc -p . -w --outDir out",
+		"pretest": "npm run compile-tests && npm run compile && npm run lint",
+		"check-types": "tsc --noEmit",
+		"lint": "eslint src",
+		"test": "vscode-test",
+		"release": "npm run vsix:package && npm run vsix:install",
+		"vsix:package": "npx @vscode/vsce package -o dist/extension.vsix --skip-license --allow-missing-repository",
+		"vsix:install": "code --install-extension dist/extension.vsix"
+	},
+	"devDependencies": {
+		"@types/fs-extra": "^11.0.4",
+		"@types/mocha": "^10.0.10",
+		"@types/node": "20.x",
+		"@types/vscode": "^1.97.0",
+		"@typescript-eslint/eslint-plugin": "^8.22.0",
+		"@typescript-eslint/parser": "^8.22.0",
+		"@vscode/test-cli": "^0.0.10",
+		"@vscode/test-electron": "^2.4.1",
+		"esbuild": "^0.25.5",
+		"eslint": "^9.19.0",
+		"npm-run-all": "^4.1.5",
+		"prettier": "^3.6.2",
+		"typescript": "^5.7.3"
+	},
+	"dependencies": {
+		"@andrey/func": "^0.0.2"
+	},
+	"contributes": {
+		"commands": [
+			{
+				"command": "inline-codegen.generate",
+				"title": "Generate Code",
+				"category": "Inline Codegen"
+			},
+			{
+				"command": "inline-codegen.selectScript",
+				"title": "Select Script",
+				"category": "Inline Codegen"
+			},
+			{
+				"command": "inline-codegen.addEndregion",
+				"title": "Add Endregion",
+				"category": "Inline Codegen"
+			}
+		],
+		"snippets": [
+			{
+				"path": "./snippets.code-snippets"
+			}
+		]
+	}
+}
